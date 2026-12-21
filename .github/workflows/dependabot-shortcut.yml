@@ -187,25 +187,28 @@ jobs:
           SHORTCUT_API_TOKEN: ${{ secrets.SHORTCUT_API_TOKEN }}
           STORY_ID: ${{ steps.create-shortcut-story.outputs.story_id }}
         run: |
-          # Get current month and map to epic ID
-          CURRENT_MONTH=$(date +%m)
+          # Get current year-month and map to epic ID
+          # Keyed on year AND month so a new year can never reuse a prior year's epics
+          CURRENT_YM=$(date +%Y-%m)
 
-          case $CURRENT_MONTH in
-            02) EPIC_ID=187448 ;; # February 2026
-            03) EPIC_ID=187449 ;; # March 2026
-            04) EPIC_ID=187450 ;; # April 2026
-            05) EPIC_ID=187451 ;; # May 2026
-            06) EPIC_ID=187452 ;; # June 2026
-            07) EPIC_ID=187453 ;; # July 2026
-            08) EPIC_ID=187454 ;; # August 2026
-            09) EPIC_ID=187455 ;; # September 2026
-            10) EPIC_ID=187456 ;; # October 2026
-            11) EPIC_ID=187457 ;; # November 2026
-            12) EPIC_ID=187458 ;; # December 2026
-            *) echo "⚠️  Warning: No epic mapping for month $CURRENT_MONTH - story created without epic"; exit 0 ;;
+          case $CURRENT_YM in
+            2026-12) EPIC_ID=187458 ;; # December 2026
+            2027-01) EPIC_ID=235431 ;; # January 2027
+            2027-02) EPIC_ID=235432 ;; # February 2027
+            2027-03) EPIC_ID=235433 ;; # March 2027
+            2027-04) EPIC_ID=235434 ;; # April 2027
+            2027-05) EPIC_ID=235435 ;; # May 2027
+            2027-06) EPIC_ID=235436 ;; # June 2027
+            2027-07) EPIC_ID=235437 ;; # July 2027
+            2027-08) EPIC_ID=235438 ;; # August 2027
+            2027-09) EPIC_ID=235439 ;; # September 2027
+            2027-10) EPIC_ID=235440 ;; # October 2027
+            2027-11) EPIC_ID=235441 ;; # November 2027
+            2027-12) EPIC_ID=235442 ;; # December 2027
+            *) echo "⚠️  Warning: No epic mapping for $CURRENT_YM - story created without epic"; exit 0 ;;
           esac
 
-          echo "Assigning story $STORY_ID to epic $EPIC_ID for month $CURRENT_MONTH..."
+          echo "Assigning story $STORY_ID to epic $EPIC_ID for $CURRENT_YM..."
           UPDATE_RESPONSE=$(curl -X PUT \
             -H "Content-Type: application/json" \
             -H "Shortcut-Token: $SHORTCUT_API_TOKEN" \
