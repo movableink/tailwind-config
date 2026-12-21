@@ -1,0 +1,19 @@
+.github/workflows/dependabot-shortcut.yml
+  s_d50aeb49228dee::t_b3a70f400f76aa 190-208,211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8606c608d085033258739edf6b48dcea60d4a9b4",
+  "prompts": {},
+  "sessions": {
+    "s_d50aeb49228dee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a1f138af-0f1c-4749-aa88-9efc4e839813",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Nicklas Steffens <nicksteffens@users.noreply.github.com>"
+    }
+  }
+}
